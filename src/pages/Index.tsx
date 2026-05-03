@@ -4,6 +4,7 @@ import { Hero } from "@/components/miki/Hero";
 import { CategoryGrid } from "@/components/miki/CategoryGrid";
 import { DealsOfDay } from "@/components/miki/DealsOfDay";
 import { FeaturedGrid } from "@/components/miki/FeaturedGrid";
+import { CategorySection } from "@/components/miki/CategorySection";
 import { PromoBanners } from "@/components/miki/PromoBanners";
 import { FreshArrivals } from "@/components/miki/FreshArrivals";
 import { Brands } from "@/components/miki/Brands";
@@ -21,6 +22,7 @@ const Index = () => (
         <CategoryGrid />
         <DealsOfDay />
         <FeaturedGrid />
+        <CategorySection />
         <PromoBanners />
         <FreshArrivals />
         <Brands />
