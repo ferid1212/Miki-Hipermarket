@@ -12,6 +12,7 @@ type ShopCtx = {
   removeFromCart: (id: number) => void;
   updateQty: (id: number, qty: number) => void;
   toggleWishlist: (id: number) => void;
+  clearCart: () => void;
   setCartOpen: (v: boolean) => void;
   setSearchOpen: (v: boolean) => void;
   cartCount: number;
@@ -39,6 +40,7 @@ export const ShopProvider = ({ children }: { children: ReactNode }) => {
     setCart((c) => (qty <= 0 ? c.filter((i) => i.id !== id) : c.map((i) => (i.id === id ? { ...i, qty } : i))));
   const toggleWishlist = (id: number) =>
     setWishlist((w) => (w.includes(id) ? w.filter((x) => x !== id) : [...w, id]));
+  const clearCart = () => setCart([]);
 
   const { cartCount, cartTotal } = useMemo(() => ({
     cartCount: cart.reduce((s, i) => s + i.qty, 0),
@@ -46,7 +48,7 @@ export const ShopProvider = ({ children }: { children: ReactNode }) => {
   }), [cart]);
 
   return (
-    <Ctx.Provider value={{ cart, wishlist, cartOpen, searchOpen, addToCart, removeFromCart, updateQty, toggleWishlist, setCartOpen, setSearchOpen, cartCount, cartTotal }}>
+    <Ctx.Provider value={{ cart, wishlist, cartOpen, searchOpen, addToCart, removeFromCart, updateQty, toggleWishlist, clearCart, setCartOpen, setSearchOpen, cartCount, cartTotal }}>
       {children}
     </Ctx.Provider>
   );

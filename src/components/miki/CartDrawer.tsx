@@ -1,10 +1,26 @@
 import { useShop } from "@/context/ShopContext";
 import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/context/AuthContext";
+import { toast } from "sonner";
 
 export const CartDrawer = () => {
-  const { cart, cartOpen, setCartOpen, updateQty, removeFromCart, cartTotal, cartCount } = useShop();
+  const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
+  const { cart, cartOpen, setCartOpen, updateQty, removeFromCart, clearCart, cartTotal, cartCount } = useShop();
   const delivery = cartTotal >= 20 || cartTotal === 0 ? 0 : 3;
+  const handleCheckout = () => {
+    if (!isAuthenticated) {
+      setCartOpen(false);
+      navigate("/login", { state: { from: "/" } });
+      return;
+    }
+    const finalTotal = (cartTotal + delivery).toFixed(2);
+    clearCart();
+    setCartOpen(false);
+    toast.success(`Sifariş tamamlandı. Cəmi ${finalTotal} ₼`);
+  };
 
   return (
     <AnimatePresence>
@@ -63,7 +79,7 @@ export const CartDrawer = () => {
                     <span>Cəmi</span>
                     <span className="text-primary">{(cartTotal + delivery).toFixed(2)} ₼</span>
                   </div>
-                  <button className="w-full gradient-green text-primary-foreground py-4 rounded-2xl font-bold hover:shadow-hover transition-smooth">Sifarişi Tamamla</button>
+                  <button onClick={handleCheckout} className="w-full gradient-green text-primary-foreground py-4 rounded-2xl font-bold hover:shadow-hover transition-smooth">Sifarişi Tamamla</button>
                   <button onClick={() => setCartOpen(false)} className="w-full text-center text-sm text-muted-foreground hover:text-primary">Alış-verişə davam et</button>
                 </div>
               </>

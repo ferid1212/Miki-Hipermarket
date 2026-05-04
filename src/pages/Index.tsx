@@ -1,4 +1,3 @@
-import { ShopProvider } from "@/context/ShopContext";
 import { Header } from "@/components/miki/Header";
 import { Hero } from "@/components/miki/Hero";
 import { CategoryGrid } from "@/components/miki/CategoryGrid";
@@ -14,25 +13,23 @@ import { CartDrawer } from "@/components/miki/CartDrawer";
 import { SearchModal } from "@/components/miki/SearchModal";
 
 const Index = () => (
-  <ShopProvider>
-    <div className="min-h-screen bg-background">
-      <Header />
-      <main>
-        <Hero />
-        <CategoryGrid />
-        <DealsOfDay />
-        <FeaturedGrid />
-        <CategorySection />
-        <PromoBanners />
-        <FreshArrivals />
-        <Brands />
-        <USP />
-      </main>
-      <Footer />
-      <CartDrawer />
-      <SearchModal />
-    </div>
-  </ShopProvider>
+  <div className="min-h-screen bg-background">
+    <Header />
+    <main>
+      <Hero />
+      <CategoryGrid />
+      <DealsOfDay />
+      <FeaturedGrid />
+      <CategorySection />
+      <PromoBanners />
+      <FreshArrivals />
+      <Brands />
+      <USP />
+    </main>
+    <Footer />
+    <CartDrawer />
+    <SearchModal />
+  </div>
 );
 
 export default Index;
